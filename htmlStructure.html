@@ -1,0 +1,252 @@
+<style>
+    .faculty-hero, .faculty-main{
+      display: flex;
+      flex-direction: row;
+      padding-left: 32px; 
+    }
+    .faculty-sidebar{
+      width: 300;
+    }
+    .faculty-hero{
+      background-color: var(--Beige, #FDF0DF);
+    }
+    .faculty-hero h1 {
+      color: var(--fran-green);
+      font-family: 'bennet-banner', sans-serif;
+      font-size: 2.5em;
+      text-align: left;
+      margin-bottom: 0;
+      padding-bottom: 8px;
+  }
+  .faculty-hero h2 {
+      font-family: Montserrat;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 27px;
+  }
+  .faculty-info .role{
+    border-bottom: 1px solid var(--Dark-Green, #21412A);
+  }
+  .overview h3 {
+      color: #21412A;
+      font-family: "Bennet Banner";
+      font-size: 32px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 32px;
+  }
+  .faculty-hero p, .faculty-hero a {
+      color: var(--Black, #1E1E1E);
+      font-family: Montserrat;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 27px;
+  }
+  .faculty-hero img {
+      border-radius: 200px 200px 5px 5px;
+      min-height: 300px;
+      min-width: 212px;
+      object-fit: cover;
+      padding-bottom: 2em;
+  }
+  .ult-sticky-section {
+      border: none;
+  }
+  .related-links {
+      border-right: 2px #FAB45E solid;
+  }
+  .fran-dd-set {
+      z-index: 1;
+  }
+  .faculty-related-links .widget .menu li {
+      padding-top: 15px;
+      border: none;
+      margin: 0;
+  }
+  .overview {
+      overflow: visible !important;
+  }
+  .vc_btn3-container a {
+      font-weight: 700;
+      font-family: 'objektiv-mk3';
+  }
+
+
+
+  /* Accordian */
+  .vc_tta-panel {
+    border-radius: 5px !important;
+    border-left: var(--fran-gold) 8px solid !important;
+  }
+  .vc_tta-panel-body {
+      border: none !important;
+  }
+  .vc_tta-panel-heading {
+      border-radius: 0px !important;
+  }
+
+  /* Phone CSSS */
+  @media only screen and (max-width: 769px){
+      .faculty-hero {
+          flex-direction: column-reverse;
+          display: flex; 
+      }
+      .faculty-hero .vc_column-inner  {
+          margin: 0 !important;
+      }
+      .faculty-hero h1 {
+          font-size: 2em;
+      }
+  }
+
+  /* Phone & Tablet */
+  @media only screen and (max-width: 1024px){
+      .upb_row_bg {
+          background: #FDF0DF !important;
+      }
+      .overview .vc_column-inner {
+          margin-top: .5em !important;
+      }
+      .related-links {
+          border-right: none;
+          border-bottom: 2px #FAB45E solid;
+      }
+      .fran-answer-wrap .vc_column-inner {
+          padding-bottom: 0 !important;
+      }
+      .fran-question-box .wpb_wrapper {
+          display: flex;
+          justify-content: space-between;
+          width: 100%;
+      }
+      .ult-sticky-anchor {
+          position: unset !important;
+      }
+      .ult_row_spacer  > :first-child {
+          display: none !important;
+      }
+  }
+
+  /* Tablet CSS */
+  @media (min-width:769px) and (max-width:1024px){
+      .overview .wpb_column {
+          width: 100%;
+      }
+  }
+
+  /* Desktop CSS */
+  @media (min-width:1024px) {
+      .fran-question-icon {
+          display: none;
+      }
+      .fran-answer {
+          height: 100% !important;
+      }
+      .fran-dd .fran-question-box {
+          cursor: text;
+      }
+      .overview, .faculty-hero {
+          padding: 0 2em;
+      }
+      .related-links {
+          max-width: 300px;
+          float: right;
+      }
+  }
+</style>
+<div id="content" class="content" role="main">
+
+  <article class="faculty-profile">
+
+    <!-- Hero Section -->
+    <section class="faculty-hero">
+      <div class="faculty-photo">
+        <img  width="300" height="288"  src="https://franciscan.edu/wp-content/uploads/2023/08/Dr.-Eric-Haenni_portrait-cropped-Aug-2023-300x288.jpg" alt="Faculty portrait">
+      </div>
+
+      <div class="faculty-info">
+        <h1>Faculty Name</h1>
+        <h2 class="role">Faculty Title / Department / Role</h2>
+
+        <p>
+          <i class="fas fa-phone"></i>
+          <a href="tel:PHONE_NUMBER">PHONE_NUMBER</a>
+        </p>
+
+        <p>
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:EMAIL_ADDRESS">EMAIL_ADDRESS</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <section class="faculty-main">
+
+      <!-- Sidebar -->
+      <aside class="faculty-sidebar">
+        <h3>Related Links</h3>
+
+        <div class="related-links">
+          <nav >
+          <ul>
+            <li><a href="LINK_URL">Related Link 1</a></li>
+            <li><a href="LINK_URL">Related Link 2</a></li>
+            <li><a href="LINK_URL">Related Link 3</a></li>
+          </ul>
+        </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="faculty-content">
+
+        <section class="faculty-overview">
+          <h3>Overview</h3>
+          <p>
+            Overview text goes here.
+          </p>
+        </section>
+
+        <a class="faculty-cv-button" href="CV_URL_HERE">
+          Download CV
+        </a>
+
+        <!-- Accordion Sections -->
+        <section class="faculty-accordion">
+
+          <details>
+            <summary>Bio</summary>
+            <p>Bio content goes here.</p>
+          </details>
+
+          <details>
+            <summary>Education</summary>
+            <p>Education content goes here.</p>
+          </details>
+
+          <details>
+            <summary>Experience</summary>
+            <p>Experience content goes here.</p>
+          </details>
+
+          <details>
+            <summary>Research</summary>
+            <p>Research content goes here.</p>
+          </details>
+
+          <details>
+            <summary>Publications</summary>
+            <p>Publications content goes here.</p>
+          </details>
+
+        </section>
+
+      </main>
+    </section>
+
+  </article>
+
+</div>

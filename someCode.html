@@ -1,0 +1,430 @@
+<?php
+
+	echo "<script>console.log('Hello from the working PHP template');</script>";
+
+/**
+ * Team single post template.
+ *
+ * @since 1.0.0
+ *
+ * @package The7\Templates
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$name = get_field('name');
+$tdr = get_field('title_department_role');
+$phone = get_field('phone_');
+$email = get_field('email');
+$photo = get_field('photo'); //as a url
+$overview = get_field('overview');
+$bio = get_field('bio'); //how is this returning? 
+$education = get_field('education');
+$research = get_field('research');
+$experience = get_field('experience');
+
+$pub = get_field('publications');
+
+echo "<script>console.log('$tdr');</script>";
+
+
+if($name /*&& $tdr*/&& $photo && $overview){
+		do_action( 'presscore_before_post_content' );
+
+		?>
+		
+		<style>
+	.faculty-hero, .faculty-main{
+      display: flex;
+      flex-direction: row;
+      padding-left: 32px; 
+	  width: 100%;
+    }
+	.wf-wrap{
+		padding: 0!important;
+		margin: 0;
+		width: 100%!important;
+	}
+	.wpb_row{
+		width: 100%!important;
+	}
+	
+	.faculty-hero{
+		width: 100%;
+	}
+	.faculty-hero h1 {
+    color: var(--fran-green);
+    font-family: 'bennet-banner', sans-serif;
+    font-size: 2.5em;
+    text-align: left;
+    margin-bottom: 0;
+    padding-bottom: 8px;
+}
+.faculty-hero h2 {
+    font-family: Montserrat;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 27px;
+}
+.faculty-role{
+	border-bottom: 1px solid var(--Dark-Green, #21412A);
+	padding: .5em;
+	margin-bottom: 40px!important;
+
+}
+.overview h3 {
+    color: #21412A;
+    font-family: "Bennet Banner";
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 32px;
+}
+.faculty-hero p, .faculty-hero a {
+    color: var(--Black, #1E1E1E);
+    font-family: Montserrat;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 27px;
+}
+.faculty-hero img {
+    border-radius: 200px 200px 5px 5px;
+    min-height: 300px;
+    min-width: 212px;
+    object-fit: cover;
+    padding-bottom: 2em;
+}
+.faculty-contact p{
+	margin-bottom: 15px;
+}.faculty-contact p a{
+	margin-left: 1em;
+}
+.ult-sticky-section {
+    border: none;
+}
+.related-links {
+    border-right: 2px #FAB45E solid;
+}
+.fran-dd-set {
+    z-index: 1;
+}
+.faculty-related-links .widget .menu li {
+    padding-top: 15px;
+    border: none;
+    margin: 0;
+}
+.overview {
+    overflow: visible !important;
+}
+.vc_btn3-container a {
+    font-weight: 700;
+    font-family: 'objektiv-mk3';
+}
+
+
+
+/* Accordian */
+.vc_tta-panel {
+  border-radius: 5px !important;
+  border-left: var(--fran-gold) 8px solid !important;
+  background-color: #f8f8f8;
+  margin-bottom:15px;
+  padding: 14px 20px;
+}
+.vc_tta-panel-body {
+    border: none !important;
+}
+.vc_tta-panel-heading {
+    border-radius: 0px !important;
+	color: var(--Dark-Blue, #07647D);
+	font-family: "Objektiv Mk1";
+	font-size: 24px;
+	font-style: normal;
+	font-weight: 700;
+}
+
+/* Phone CSSS */
+@media only screen and (max-width: 769px){
+    .faculty-hero {
+        flex-direction: column-reverse;
+        display: flex; 
+    }
+    .faculty-hero .vc_column-inner  {
+        margin: 0 !important;
+    }
+    .faculty-hero h1 {
+        font-size: 2em;
+    }
+}
+
+/* Phone & Tablet */
+@media only screen and (max-width: 1024px){
+    .upb_row_bg {
+        background: #FDF0DF !important;
+    }
+    .overview .vc_column-inner {
+        margin-top: .5em !important;
+    }
+    .related-links {
+        border-right: none;
+        border-bottom: 2px #FAB45E solid;
+    }
+    .fran-answer-wrap .vc_column-inner {
+        padding-bottom: 0 !important;
+    }
+    .fran-question-box .wpb_wrapper {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .ult-sticky-anchor {
+        position: unset !important;
+    }
+    .ult_row_spacer  > :first-child {
+        display: none !important;
+    }
+}
+
+/* Tablet CSS */
+@media (min-width:769px) and (max-width:1024px){
+    .overview .wpb_column {
+        width: 100%;
+    }
+}
+
+/* Desktop CSS */
+@media (min-width:1024px) {
+    .fran-question-icon {
+        display: none;
+    }
+    .fran-answer {
+        height: 100% !important;
+    }
+    .fran-dd .fran-question-box {
+        cursor: text;
+    }
+    .overview, .faculty-hero {
+        padding: 0 2em;
+    }
+    .related-links {
+        max-width: 300px;
+        float: right;
+    }
+}
+</style>
+
+				
+<article id="post-37215" class="post-37215 dt_team type-dt_team status-publish has-post-thumbnail description-off">
+
+	<div class="wpb-content-wrapper"><div data-vc-full-width="true" data-vc-full-width-temp="true" data-vc-full-width-init="true" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid faculty-hero vc_custom_1770829358568 ult-vc-hide-row vc_row-has-fill" style="position: relative; left: -5px; box-sizing: border-box; width: 410.4px;" data-rtl="false" data-row-effect-mobile-disable="true"><div class="upb_row_bg" data-upb_br_animation="" style="background: -webkit-linear-gradient(top, rgb(253, 240, 223) 0%, rgb(253, 240, 223) 80%, rgb(255, 255, 255) 80%); min-width: 420px; left: 0px; width: 420px;" data-bg-override="0"></div><div class="wpb_column vc_column_container vc_col-sm-3"><div class="vc_column-inner vc_custom_1770819881729"><div class="wpb_wrapper">
+	<div class="wpb_single_image wpb_content_element vc_align_center  vc_custom_1770909902142">
+		
+		<figure class="wpb_wrapper vc_figure">
+			<div class="vc_single_image-wrapper   vc_box_border_grey"><img fetchpriority="high" decoding="async" width="300" height="288" src="<?php echo($photo); ?>" class="vc_single_image-img attachment-medium" alt="" title="Dr. Eric Haenni_portrait cropped Aug 2023" srcset="<?php echo($photo); ?> 300w, <?php echo($photo); ?> 1024w, <?php echo($photo); ?> 150w, <?php echo($photo); ?> 768w, <?php echo($photo); ?> 1536w, <?php echo($photo); ?> 2048w" sizes="(max-width: 300px) 100vw, 300px" data-dt-location="<?php echo($photo); ?>"></div>
+		</figure>
+	</div>
+</div></div></div><div class="wpb_column vc_column_container vc_col-sm-9"><div class="vc_column-inner vc_custom_1770821794283"><div class="wpb_wrapper">
+	<div class="wpb_text_column wpb_content_element ">
+		<div class="wpb_wrapper">
+			<h1><?php echo($name); ?></h1>
+
+		</div>
+	</div>
+
+	<div class="wpb_text_column wpb_content_element  vc_custom_1770914999194">
+		<div class="wpb_wrapper faculty-role" style="">
+			<h2 class=""><?php echo($tdr); ?></h2>
+
+		</div>
+	</div>
+
+	<div class="wpb_text_column wpb_content_element ">
+		<div class="wpb_wrapper faculty-contact">
+			<p><i class="fas fa-phone"></i> <a href="tel:<?php echo($phone); ?>"><?php echo($phone); ?></a></p>
+			<p><i class="fas fa-envelope"></i> <a href="mailto:<?php echo($email); ?>"> <?php echo($email); ?></a></p>
+
+		</div>
+	</div>
+</div></div></div></div><div class="vc_row-full-width vc_clearfix"></div><!-- Row Backgrounds --><div data-vc-full-width="true" data-vc-full-width-temp="true" data-vc-full-width-init="true" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid overview ult_s_container" style="left: -5px; position: relative; box-sizing: border-box; width: 410.4px;"><div class="fran-dd-set wpb_column vc_column_container vc_col-sm-3 vc_col-has-fill"><div class="vc_column-inner vc_custom_1770748462577"><div class="wpb_wrapper"><div class="ult_row_spacer"><div style="visibility: hidden; display: none;"></div><div class="ult-sticky-anchor ult_stick_to_row" style="top: 200px;">
+	<div class="ult-sticky-section ult-sticky fran-dd related-links" data-gutter="200" data-stick_behaviour="stick_with_scroll_row" data-sticky_position="top" data-mobile="yes" data-support="no">
+	<div class="wpb_raw_code wpb_raw_html wpb_content_element fran-question-box">
+		<div class="wpb_wrapper">
+			<h3 class="root-h3 fran-question">Related Links</h3><span class="fran-question-icon"><i class="fas fa-angle-right" style="color: var(--fran-blue);"></i></span>
+		</div>
+	</div>
+<div class="vc_row wpb_row vc_inner vc_row-fluid fran-answer vc_custom_1770749461904"><div class="fran-answer-wrap wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner vc_custom_1770749497823"><div class="wpb_wrapper"><div class="vc_wp_custommenu wpb_content_element faculty-related-links"><div class="widget widget_nav_menu"><div class="menu-faculty-related-links-container"><ul id="menu-faculty-related-links" class="menu"><li id="menu-item-37220" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-37220"><a href="https://franciscan.edu/financial-aid/">Tuition &amp; Financial Aid</a></li>
+<li id="menu-item-37222" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-37222"><a href="https://franciscan.edu/undergraduate-draft/">Undergraduate Admissions</a></li>
+<li id="menu-item-37225" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-37225"><a href="https://franciscan.edu/online-admissions/">Online Admissions</a></li>
+</ul></div></div></div><div class="vc_wp_custommenu wpb_content_element faculty-related-links"><div class="widget widget_nav_menu"><div class="menu-faculty-related-links-container"><ul id="menu-faculty-related-links-1" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-37220"><a href="https://franciscan.edu/financial-aid/">Tuition &amp; Financial Aid</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-37222"><a href="https://franciscan.edu/undergraduate-draft/">Undergraduate Admissions</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-37225"><a href="https://franciscan.edu/online-admissions/">Online Admissions</a></li>
+</ul></div></div></div></div></div></div></div></div><div class="ult-space"></div></div></div></div></div></div><div class="wpb_column vc_column_container vc_col-sm-9"><div class="vc_column-inner vc_custom_1770760438318"><div class="wpb_wrapper">
+	<div class="wpb_text_column wpb_content_element  vc_custom_1770915075577">
+		<div class="wpb_wrapper">
+			<h3>Overview</h3>
+
+		</div>
+	</div>
+
+	<div class="wpb_text_column wpb_content_element ">
+		<div class="wpb_wrapper">
+			<p><?php if ($overview) { echo wp_kses_post($overview); } ?></p>
+
+		</div>
+	</div>
+	 <!-- Accordion Sections -->
+	  <style>
+		/* Remove the browser's default arrow */
+.faculty-accordion summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.faculty-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.faculty-accordion summary::marker {
+    content: "";
+}
+
+/* Position the heading */
+.faculty-accordion .vc_tta-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Chevron icon */
+.faculty-accordion .vc_tta-controls-icon {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.faculty-accordion .vc_tta-controls-icon::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+}
+
+/* Rotate when the panel is open */
+.faculty-accordion details[open] .vc_tta-controls-icon::before {
+    transform: rotate(225deg);
+}
+	  </style>
+	<section class="faculty-accordion vc_general vc_tta vc_tta-accordion vc_tta-color-grey vc_tta-style-classic vc_tta-shape-rounded vc_tta-o-shape-group vc_tta-gap-15 req-accordion-custom pad-2y">
+
+	<details class="vc_tta-panel">
+		<summary class="vc_tta-panel-heading">
+		<span class="vc_tta-title-text">Bio</span>
+		<i class="vc_tta-controls-icon vc_tta-controls-icon-chevron"></i>
+		</summary>
+		<div class="vc_tta-panel-body">
+		<div class="wpb_text_column wpb_content_element">
+			<div class="wpb_wrapper">
+				<p><?php if ($bio) { echo wp_kses_post($bio); } ?></p>
+			</div>
+		</div>
+		</div>
+	</details>
+
+	<details class="vc_tta-panel">
+		<summary class="vc_tta-panel-heading">
+		<span class="vc_tta-title-text">Education</span>
+		<i class="vc_tta-controls-icon vc_tta-controls-icon-chevron"></i>
+		</summary>
+		<div class="vc_tta-panel-body">
+		<div class="wpb_text_column wpb_content_element">
+			<div class="wpb_wrapper">
+			<p><?php if ($education) { echo wp_kses_post($education); } ?></p>
+			</div>
+		</div>
+		</div>
+	</details>
+
+	<details class="vc_tta-panel">
+		<summary class="vc_tta-panel-heading">
+		<span class="vc_tta-title-text">Experience</span>
+		<i class="vc_tta-controls-icon vc_tta-controls-icon-chevron"></i>
+		</summary>
+		<div class="vc_tta-panel-body">
+		<div class="wpb_text_column wpb_content_element">
+			<div class="wpb_wrapper">
+			<p><?php if ($experience) { echo wp_kses_post($experience); } ?></p>
+			</div>
+		</div>
+		</div>
+	</details>
+
+	<details class="vc_tta-panel">
+		<summary class="vc_tta-panel-heading">
+		<span class="vc_tta-title-text">Research</span>
+		<i class="vc_tta-controls-icon vc_tta-controls-icon-chevron"></i>
+		</summary>
+		<div class="vc_tta-panel-body">
+		<div class="wpb_text_column wpb_content_element">
+			<div class="wpb_wrapper">
+			<p><?php if ($research) { echo wp_kses_post($research); } ?></p>
+			</div>
+		</div>
+		</div>
+	</details>
+
+	<details class="vc_tta-panel">
+		<summary class="vc_tta-panel-heading">
+		<span class="vc_tta-title-text">Publications</span>
+		<i class="vc_tta-controls-icon vc_tta-controls-icon-chevron"></i>
+		</summary>
+		<div class="vc_tta-panel-body">
+		<div class="wpb_text_column wpb_content_element">
+			<div class="wpb_wrapper">
+			<p><?php if ($pub) { echo wp_kses_post($pub); } ?></p>
+			</div>
+		</div>
+		</div>
+	</details>
+
+	</section>
+
+<div class="vc_row-full-width vc_clearfix"></div>
+</div>
+</article>
+
+	
+
+	
+
+
+	<?php
+	echo "<script>console.log('Hello from the working PHP template - the ACF data is filled!');</script>";
+	do_action( 'presscore_after_post_content' );
+	
+}else{
+
+
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+
+	<?php
+	do_action( 'presscore_before_post_content' );
+
+	the_content();
+
+	do_action( 'presscore_after_post_content' );
+	?>
+
+</article>
+<?php } ?>
